@@ -27,8 +27,8 @@ The call will return a directed graph of all the patterns currently serving the 
 
 Each node in the graph represents each stop.
 
-* **id** _string_ The stopId of the stop.
-* **attributes** _hash_ A customizable hash with details about the stop, e.g., name, coordinates, description, etc.
+* **id** _string_ The stopId of the stop. The stopId will be the id of the station to which the stop belongs.
+* **attributes** _hash_ A customizable hash with details about the stop, e.g., name, coordinates, description, routes that visit the stop, etc.
 * **successors** _array_ The successors is a list of stops that a vehicle visiting this stop can potentially visit next as well as the route type that connects the two stops. E.g,`[{id: 1, route_type: 1}, {id: 2, route_type: 1}, {id: 2,route_type: 714}, . . . }`
 
 
@@ -38,14 +38,14 @@ Each node in the graph represents each stop.
     {
       "id":"MTASBWY:127N",
       "attributes":
-        {"name":"Times Sq - 42 St","lat":40.75529,"lon":-73.987495,"cluster":"127"},
+        {"name":"Times Sq - 42 St", routes: [{route: A, stop: A12}], isTerminal: false, shuttling: false, color: ['#00FF00'],
       "successors":
         [{id: "MTASBWY:126N", route_type: 1}, {id: "MTASBWY:126N", route_type: 714}],
     },
     {
       "id":"MTASBWY:126N",
       "attributes":
-        {"name":"50 St","lat":40.761728,"lon":-73.983849,"cluster":"126"},
+          {"name":"50 St", routes: [{route: A, stop: A13}], isTerminal: false, shuttling: false, color: ['#00FF00']
       "successors": 
         [{id: "MTASBWY:125N", route_type: 1}]
     }
@@ -58,10 +58,8 @@ Each node in the graph represents each stop.
 The attributes object can be used to handle multiple use cases. Here is a sample of some attributes that can be returned.
 
 * **name** _string_ The name of the stop.
-* **lat/lng** _decimals_ Coordinates of the stop.
-* **express** _boolean_ true if this stop is an express stop.
-* **alert** _string_ show any alerts specific to this stop.
-* **accessible** _boolean_ is this stop ADA accessible?
-* **transfers** _hash_ include a list of transfers available at the stop.
-
+* **routes** _decimals_ An array of routes that serve this station and the exact stop ids that those routes serve.  This is  expressed as an array of objects that are formatted as: {route: <route id>, stop: <stop id>}
+* **isTerminal** _boolean_ true if this stop is a terminal for at least 1 trip.
+* **shuttling** _string_ true if this stop is experiences subway replacement shuttles during the selected date/time.
+* **color** _boolean_ is an array of colors that this stop should display.
 
